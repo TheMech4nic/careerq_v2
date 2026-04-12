@@ -8,7 +8,6 @@ import { paginate, getPaginationOptionsFromQuery } from "../utils/pagination";
 import { FormInput, UserAnswerInput } from "../types";
 import { APP_CONFIG, getLLMModelConfig } from "../config/constants";
 import { createPrompt, createPromptforScore } from "../utils/llm.utils";
-import { OpenRouter } from "@openrouter/sdk";
 
 export const addInterview = async (req: Request, res: Response) => {
     try {
@@ -342,6 +341,8 @@ export const submitInterview = async (req: Request, res: Response) => {
 };
 
 const callLLMResponse = async (prompt: string) => {
+    const { OpenRouter } = await import('@openrouter/sdk');
+    
     const openRouter = new OpenRouter({
         apiKey: APP_CONFIG.OPENAI_API_KEY
     });

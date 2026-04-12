@@ -10,6 +10,8 @@ import { FormInput, UserAnswerInput, InterviewQuestion } from "../types";
  * @throws Error if the LLM API call fails
  */
 export const callLLMResponse = async (prompt: string) => {
+    const { OpenRouter } = await import('@openrouter/sdk');
+    
     const openRouter = new OpenRouter({
         apiKey: APP_CONFIG.OPENAI_API_KEY
     });
