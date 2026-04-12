@@ -1,4 +1,3 @@
-import { OpenRouter } from '@openrouter/sdk';
 import { APP_CONFIG, getLLMModelConfig } from "../config/constants";
 import { FormInput, UserAnswerInput, InterviewQuestion } from "../types";
 
