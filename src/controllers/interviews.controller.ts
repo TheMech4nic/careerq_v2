@@ -342,7 +342,7 @@ export const submitInterview = async (req: Request, res: Response) => {
 
 const callLLMResponse = async (prompt: string) => {
     const { OpenRouter } = await import('@openrouter/sdk');
-    
+
     const openRouter = new OpenRouter({
         apiKey: APP_CONFIG.OPENAI_API_KEY
     });
